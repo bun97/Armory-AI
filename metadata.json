@@ -1,0 +1,6 @@
+{
+  "name": "Armory AI",
+  "description": "Armory AI is an enterprise AI automation platform built for high-scale agent orchestration, multi-step workflow pipelines, secure local data processing, and sub-second execution speeds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

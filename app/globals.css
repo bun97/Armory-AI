@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08131A;
+  --color-surface: #0F242F;
+  --color-surface-light: #142C38;
+  --color-card: #1A3745;
+  --color-accent: #F2C522;
+  --color-accent-hover: #D9A514;
+  --color-text-primary: #E6F0EC;
+  --color-text-dark: #E6F0EC;
+  --color-text-muted: #8AB4B1;
+
+  --font-heading: "JetBrains Mono", monospace;
+  --font-body: "Inter", sans-serif;
+
+  --ease-micro: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-layout: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 150ms;
+  --dur-layout: 350ms;
+}
+
+:root {
+  --color-bg: #08131A;
+  --color-surface: #0F242F;
+  --color-surface-light: #142C38;
+  --color-card: #1A3745;
+  --color-accent: #F2C522;
+  --color-accent-hover: #D9A514;
+  --color-text-primary: #E6F0EC;
+  --color-text-dark: #E6F0EC;
+  --color-text-muted: #8AB4B1;
+
+  --font-heading: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  --ease-micro: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-layout: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 150ms;
+  --dur-layout: 350ms;
+}
+
+/* ─── Base ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  margin: 0;
+  overflow-x: hidden;
+  /* Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Reduced motion support ────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Skip to main content (accessibility) ──────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  z-index: 9999;
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ─── Hero entry animations ──────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-headline {
+  animation: fadeSlideUp 300ms var(--ease-micro) 0ms backwards;
+}
+.hero-sub {
+  animation: fadeSlideUp 300ms var(--ease-micro) 100ms backwards;
+}
+.hero-cta {
+  animation: fadeSlideUp 300ms var(--ease-micro) 200ms backwards;
+}
+
+/* ─── Marquee animation ──────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* ─── Accordion open/close (CSS-driven, no layout thrash) ── */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-layout) var(--ease-layout);
+  overflow: hidden;
+}
+
+[data-open="true"] .accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.accordion-content > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ─── Feature card hover (CSS-only, no JS) ──────────────── */
+.feature-card {
+  transition:
+    border-color var(--dur-micro) var(--ease-micro),
+    background-color var(--dur-micro) var(--ease-micro),
+    transform var(--dur-micro) var(--ease-micro);
+}
+
+.feature-card[data-active="true"],
+.feature-card:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
+  transform: translateY(-2px);
+}
+
+/* ─── Scrollbars ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ─── Focus styles ───────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 4px !important;
+}
+
+/* Ensure interactive elements never have invisible focus ring */
+a:focus-visible,
+button:focus-visible,
+[role="radio"]:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 3px !important;
+  border-radius: 4px;
+}
